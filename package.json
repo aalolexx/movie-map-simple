@@ -1,0 +1,21 @@
+{
+  "name": "movie-embedding-map",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "d3-scale": "^4.0.2",
+    "papaparse": "^5.4.1",
+    "pub-sub-es": "^2.0.0",
+    "regl": "^2.1.0",
+    "regl-scatterplot": "^1.15.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

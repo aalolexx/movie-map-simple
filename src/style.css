@@ -1,0 +1,392 @@
+/* ===================================================================
+   Movie Embedding Map – Base Styles
+   =================================================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #d4d4d4;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------------------
+   Map container
+   ------------------------------------------------------------------- */
+
+#map {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+#scatter-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+  touch-action: none;
+}
+
+#glow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.label-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  touch-action: none;
+}
+
+/* -------------------------------------------------------------------
+   Loading indicator
+   ------------------------------------------------------------------- */
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.05em;
+  z-index: 5;
+}
+
+/* -------------------------------------------------------------------
+   Movie card  –  right-side slide-in panel
+   ------------------------------------------------------------------- */
+
+.movie-card {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 380px;
+  z-index: 100;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(8, 8, 10, 0.6);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0px 0px 15px 1px rgba(100,100,100,0.4);
+  overflow: hidden;
+}
+
+.movie-card.visible {
+  transform: translateX(0);
+}
+
+.movie-card-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.movie-card-inner {
+  position: relative;
+  padding: 20px;
+}
+
+/* Close button */
+.movie-card-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.movie-card-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Poster */
+.card-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* Title */
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+/* Subtitle (year · certificate · duration) */
+.card-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.38);
+  margin-bottom: 10px;
+}
+
+/* Genre pills */
+.card-genre-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.card-genre-pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Score bar */
+.card-scores {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.card-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.score-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.score-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Metadata fields */
+.card-field {
+  margin-bottom: 12px;
+}
+.card-field-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: 3px;
+}
+.card-field-value {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+}
+
+/* Description */
+.card-description {
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 14px 0;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Review */
+.card-review {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.review-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 6px;
+  font-style: italic;
+}
+.review-body {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.38);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Scrollbar */
+.movie-card-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.movie-card-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.movie-card-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+.review-body::-webkit-scrollbar {
+  width: 3px;
+}
+.review-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+
+/* -------------------------------------------------------------------
+   Search
+   ------------------------------------------------------------------- */
+
+#search-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  width: 280px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 8px rgba(154,213,249, 0.550);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#search-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+#search-input:focus {
+  border-color: rgba(255, 255, 255, 8);
+}
+
+#search-results {
+  margin-top: 4px;
+  border-radius: 10px;
+  background: rgba(8, 8, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  display: none;
+}
+
+#search-results.open {
+  display: block;
+}
+
+.search-item {
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.search-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.search-item-title {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.search-item-meta {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 1px;
+}
+
+/* -------------------------------------------------------------------
+   small screens (bottom sheet)
+   ------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .movie-card {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 75vh;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(100%);
+  }
+
+  .movie-card.visible {
+    transform: translateY(0);
+  }
+
+  #search-bar {
+    width: calc(100% - 32px);
+  }
+}
